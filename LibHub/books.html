@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b55">
+    <title>LibHub - Quản lý sách</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;"> LibHub</h2>
+            <p>Library Management</p>
+        </div>
+
+        <nav>
+            <a href="admin.html">🏠 Trang chủ</a>
+            <a href="books.html" class="active">📖 Quản lý sách</a>
+            <a href="readers.html">👥 Quản lý độc giả</a>
+            <a href="accounts.html">🔐 Tài khoản độc giả</a>
+            <a href="loans.html">📤 Quản lý mượn sách</a>
+            <a href="returns.html">📥 Quản lý trả sách</a>
+            <a href="revenues.html">💰 Doanh thu</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Quản lý sách</h2>
+            </div>
+            <div class="user">👤 Quản trị viên</div>
+        </header>
+
+        <section class="content-box">
+
+            <h2>Thông tin sách</h2>
+
+            <form id="bookForm" novalidate>
+
+                <input type="hidden" id="oldBookId">
+
+                <div class="form-row">
+                    <div>
+                        <label>Mã sách *</label>
+                        <input type="text" id="bookId" placeholder="Ví dụ: S001" required>
+                        <div id="bookIdError" class="field-error"></div>
+                    </div>
+
+                    <div>
+                        <label>Tên sách *</label>
+                        <input type="text" id="bookName" required>
+                        <div id="bookNameError" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Tác giả *</label>
+                        <input type="text" id="bookAuthor" required>
+                        <div id="bookAuthorError" class="field-error"></div>
+                    </div>
+
+                    <div>
+                        <label>Thể loại *</label>
+                        <input type="text" id="bookCategory" required>
+                        <div id="bookCategoryError" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Năm xuất bản *</label>
+                        <input type="text" id="bookYear" inputmode="numeric" placeholder="Ví dụ: 2024" required>
+                        <div id="bookYearError" class="field-error"></div>
+                    </div>
+
+                    <div>
+                        <label>Số lượng *</label>
+                        <input type="text" id="bookQuantity" inputmode="numeric" placeholder="Ví dụ: 10" required>
+                        <div id="bookQuantityError" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Link ảnh bìa (tùy chọn)</label>
+                        <input type="text" id="bookCover" placeholder="Dán URL ảnh hoặc chọn tệp bên cạnh...">
+                    </div>
+
+                    <div>
+                        <label>Hoặc tải ảnh bìa từ máy</label>
+                        <input type="file" id="bookCoverFile" accept="image/*">
+                    </div>
+                </div>
+
+                <div id="bookCoverPreviewWrap" style="display:none;align-items:center;gap:12px;margin-top:10px">
+                    <img id="bookCoverPreview" alt="Xem trước bìa" style="width:54px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #d5d9e0">
+                    <button type="button" id="clearBookCoverBtn">Xóa ảnh bìa</button>
+                </div>
+
+                <div id="bookFormError" class="field-error" style="margin-top:10px;font-size:13.5px;"></div>
+                <div id="bookFormError" class="field-error" style="margin-top:8px;font-size:13.5px;"></div>
+                <br>
+                <button class="btn" type="submit">Lưu sách</button>
+                <button class="btn" type="button" onclick="resetBookForm()">Làm mới</button>
+
+            </form>
+        </section>
+
+        <section class="content-box space-top">
+
+            <h2>Danh sách sách</h2>
+
+            <input type="text" id="searchBook"
+                placeholder="Tìm kiếm mã sách hoặc tên sách..."
+                oninput="renderBooks()">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã sách</th>
+                            <th>Tên sách</th>
+                            <th>Tác giả</th>
+                            <th>Thể loại</th>
+                            <th>Năm XB</th>
+                            <th>Số lượng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/data.js?v=4"></script>
+<script src="js/auth.js"></script>
+<script src="js/books.js?v=3"></script>
+
+</body>
+</html>
