@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b55">
+  <title>LibHub - Trang chủ Quản lý Thư viện</title>
+  <style>
+    :root {
+      --cream-50: #f3f6fb;
+      --cream-100: #e9eef8;
+      --cream-200: #d8e2f3;
+      --teal-50: #eef3fc;
+      --teal-100: #dce7f8;
+      --teal-200: #bfd0ee;
+      --teal-700: #244579;
+      --teal-800: #172b55;
+      --teal-900: #172b55;
+      --terra-50: #eef3fc;
+      --terra-200: #bfd0ee;
+      --terra-500: #4267a8;
+      --terra-600: #244579;
+      --terra-700: #172b55;
+      --slate-900: #172b55;
+      --slate-800: #26334a;
+      --slate-700: #304a7d;
+      --slate-600: #475569;
+      --slate-500: #667085;
+      --slate-400: #7b8495;
+      --slate-200: #dce4f0;
+      --slate-100: #f0f4fa;
+      --emerald-50: #ECFDF5;
+      --emerald-200: #A7F3D0;
+      --emerald-700: #047857;
+      --amber-50: #e9eef8;
+      --amber-700: #244579;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream-50);
+      color: var(--slate-800);
+      font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .container-xl {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    /* ==================== 1. HEADER / TOPBAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(255, 255, 255, .95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--cream-200)
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-shrink: 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #172b55, #4267a8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(23, 43, 85, .22);
+      transition: transform .2s
+    }
+
+    .brand:hover .brand-icon {
+      transform: scale(1.05)
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -.02em;
+      color: var(--slate-900);
+      line-height: 1
+    }
+
+    .brand-name span {
+      color: var(--terra-600)
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--slate-500);
+      letter-spacing: .08em;
+      margin-top: 3px
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      transition: all .15s;
+      white-space: nowrap
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-700);
+      background: var(--cream-100)
+    }
+
+    .nav-links a.active {
+      background: var(--teal-700);
+      color: #fff
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 340px;
+      position: relative
+    }
+
+    .search-box svg.search-ico {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--slate-400);
+      pointer-events: none
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 36px 9px 38px;
+      border: 1px solid var(--cream-200);
+      border-radius: 999px;
+      background: var(--cream-50);
+      font-size: 13.5px;
+      color: var(--slate-800);
+      outline: none;
+      transition: all .15s
+    }
+
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, .12)
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--slate-400);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 2px
+    }
+
+    .clear-search-btn:hover {
+      color: var(--slate-700)
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-800);
+      background: var(--cream-100);
+      padding: 5px 6px 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--cream-200);
+      white-space: nowrap
+    }
+
+    .login-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      transition: color .15s, background .15s;
+      white-space: nowrap
+    }
+
+    .login-link:hover {
+      color: var(--teal-700);
+      background: var(--cream-100)
+    }
+
+    .register-link {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--teal-700);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, .2);
+      transition: background .15s;
+      white-space: nowrap
+    }
+
+    .register-link:hover {
+      background: var(--teal-800)
+    }
+
+    .auth-logout {
+      border: 0;
+      border-radius: 999px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .auth-logout:hover {
+      background: var(--teal-800)
+    }
+
+    .mobile-search {
+      display: none;
+      padding: 0 0 12px
+    }
+
+    /* ==================== 2. HERO SECTION ==================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e9eef8 0%, #f3f6fb 100%);
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--cream-200)
+    }
+
+    .hero-blob-1 {
+      position: absolute;
+      top: -50px;
+      right: -90px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66, 103, 168, .14), transparent 70%);
+      pointer-events: none
+    }
+
+    .hero-blob-2 {
+      position: absolute;
+      bottom: -120px;
+      left: -90px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(23, 43, 85, .10), transparent 70%);
+      pointer-events: none
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 42px;
+      align-items: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-800);
+      box-shadow: 0 2px 6px rgba(23, 43, 85, .05)
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4267a8;
+      box-shadow: 0 0 0 4px rgba(66, 103, 168, .2)
+    }
+
+    .hero-title {
+      margin: 18px 0 16px;
+      font-weight: 800;
+      font-size: clamp(32px, 4.2vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--slate-900)
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(90deg, #172b55, #244579, #4267a8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      font-size: 16.5px;
+      color: var(--slate-600);
+      max-width: 580px;
+      line-height: 1.65
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--slate-900);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, .16);
+      transition: all .18s
+    }
+
+    .cta-primary:hover {
+      background: var(--teal-800);
+      transform: translateY(-2px)
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--slate-800);
+      border: 1px solid var(--cream-200);
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: background .15s
+    }
+
+    .cta-secondary:hover {
+      background: var(--cream-100)
+    }
+
+    .hero-note {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      color: var(--slate-500)
+    }
+
+    .hero-note a,
+    .hero-note button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--teal-700);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      font-size: inherit
+    }
+
+    .hero-note a:hover,
+    .hero-note button:hover {
+      color: var(--terra-600)
+    }
+
+    /* Right Hero Artwork Card */
+    .hero-art {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      background: linear-gradient(120deg, #172b55, #4267a8);
+      border-radius: 28px;
+      padding: 26px;
+      color: #fff;
+      box-shadow: 0 24px 48px rgba(23, 43, 85, .24);
+      overflow: hidden
+    }
+
+    .hero-art-bg-icon {
+      position: absolute;
+      right: -26px;
+      bottom: -26px;
+      width: 210px;
+      height: 210px;
+      color: rgba(255, 255, 255, .1);
+      pointer-events: none
+    }
+
+    .art-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .22);
+      padding-bottom: 14px;
+      margin-bottom: 16px
+    }
+
+    .art-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px
+    }
+
+    .art-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      color: #172b55;
+      font-size: 11px;
+      font-weight: 800
+    }
+
+    .art-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 0;
+      position: relative;
+      z-index: 1
+    }
+
+    .art-item {
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .art-code {
+      width: 38px;
+      height: 48px;
+      border-radius: 8px;
+      background: #102042;
+      color: #dbe7ff;
+      display: grid;
+      place-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      flex-shrink: 0
+    }
+
+    .art-code.amber {
+      background: #dbe7ff;
+      color: #172b55
+    }
+
+    /* ==================== 3. KHO SÁCH & BỘ LỌC ==================== */
+    .section {
+      padding: 64px 0
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--terra-600)
+    }
+
+    .eyebrow.teal {
+      color: var(--teal-700)
+    }
+
+    .section-title {
+      margin: 4px 0 6px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--slate-900)
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--slate-500)
+    }
+
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      color: var(--slate-600);
+      border: 1px solid var(--cream-200);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .cat-btn:hover {
+      border-color: var(--teal-700);
+      color: var(--teal-700)
+    }
+
+    .cat-btn.active {
+      background: var(--teal-700);
+      border-color: var(--teal-700);
+      color: #fff;
+      font-weight: 700
+    }
+
+    .search-banner {
+      margin-bottom: 22px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--teal-50);
+      border: 1px solid var(--teal-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--teal-900)
+    }
+
+    .search-banner button {
+      border: 0;
+      background: none;
+      color: var(--terra-600);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .search-banner button:hover {
+      text-decoration: underline
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px
+    }
+
+    .book-card {
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .03);
+      transition: transform .22s, box-shadow .22s
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, .09)
+    }
+
+    .book-cover {
+      position: relative;
+      height: 215px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      overflow: hidden;
+      background: #172b55
+    }
+
+    .book-cover img.real-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .book-cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, .35), rgba(15, 23, 42, .78))
+    }
+
+    .book-spine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 10px;
+      background: rgba(0, 0, 0, .22);
+      z-index: 1
+    }
+
+    .book-cover-circle {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .book-cover-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 6px
+    }
+
+    .book-code-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .32);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em
+    }
+
+    .book-year {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .88)
+    }
+
+    .book-cover-mid {
+      position: relative;
+      z-index: 2;
+      padding-left: 6px;
+      margin: auto 0
+    }
+
+    .book-cover-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .82);
+      margin: 0 0 4px
+    }
+
+    .book-cover-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .book-cover-author {
+      position: relative;
+      z-index: 2;
+      padding: 8px 0 0 6px;
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .book-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px
+    }
+
+    .book-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .stock-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid
+    }
+
+    .stock-badge.avail {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border-color: var(--emerald-200)
+    }
+
+    .stock-badge.empty {
+      background: var(--terra-50);
+      color: var(--terra-700);
+      border-color: var(--terra-200)
+    }
+
+    .book-id-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-400)
+    }
+
+    .book-name {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .book-card:hover .book-name {
+      color: var(--teal-700)
+    }
+
+    .book-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--slate-500)
+    }
+
+    .book-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--cream-100);
+      color: var(--slate-900);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .book-btn:hover {
+      background: var(--teal-700);
+      color: #fff
+    }
+
+    .empty-state {
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      border-radius: 24px;
+      padding: 52px 20px;
+      text-align: center
+    }
+
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: var(--cream-100);
+      color: var(--slate-400);
+      display: grid;
+      place-items: center
+    }
+
+    /* ==================== 4. QUY TRÌNH & CHỨC NĂNG QUẢN TRỊ ==================== */
+    .process-section {
+      background: #fff;
+      border-top: 1px solid var(--cream-200);
+      border-bottom: 1px solid var(--cream-200);
+      padding: 68px 0
+    }
+
+    .process-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 46px
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px
+    }
+
+    .step-card {
+      background: var(--cream-50);
+      border: 1px solid var(--cream-200);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      transition: box-shadow .2s, transform .2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .step-card:hover {
+      box-shadow: 0 12px 26px rgba(15, 23, 42, .06);
+      transform: translateY(-2px)
+    }
+
+    .step-num {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px
+    }
+
+    .step-num.teal {
+      background: #172b55;
+      box-shadow: 0 10px 20px rgba(23, 43, 85, .22)
+    }
+
+    .step-num.terra {
+      background: #244579;
+      box-shadow: 0 10px 20px rgba(36, 69, 121, .22)
+    }
+
+    .step-num.slate {
+      background: #4267a8;
+      box-shadow: 0 10px 20px rgba(66, 103, 168, .22)
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--slate-900)
+    }
+
+    .step-card p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.6
+    }
+
+    .step-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center
+    }
+
+    .step-link {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--teal-800);
+      transition: all .15s
+    }
+
+    .step-link:hover {
+      background: var(--teal-700);
+      border-color: var(--teal-700);
+      color: #fff
+    }
+
+    /* ==================== 5. FOOTER ==================== */
+    .footer {
+      background: #172b55;
+      color: #dbe7ff;
+      padding: 54px 0 36px
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 34px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .footer h4 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #fff
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #c8d4ef
+    }
+
+    .footer li a:hover,
+    .footer li button:hover {
+      color: #fff
+    }
+
+    .footer li button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: left
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #b8c6e4
+    }
+
+    /* ==================== MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, .62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      width: min(680px, 96vw);
+      overflow: hidden;
+      border: 1px solid var(--cream-200);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, .3)
+    }
+
+    .modal-card.sm {
+      width: min(460px, 96vw)
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      background: var(--cream-50);
+      border-bottom: 1px solid var(--cream-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .modal-head span {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--teal-700)
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      color: var(--slate-500);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px
+    }
+
+    .modal-close:hover {
+      background: var(--slate-100)
+    }
+
+    .modal-body {
+      padding: 24px
+    }
+
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 22px;
+      align-items: start
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, .28);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    /* Responsive */
+    @media (max-width:1080px) {
+      .books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:820px) {
+      .search-box {
+        display: none
+      }
+
+      .mobile-search {
+        display: block
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr
+      }
+
+      .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media (max-width:540px) {
+      .books-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .qr-btn span {
+        display: none
+      }
+
+      .modal-detail-grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body data-role="public">
+
+  <!-- ==================== 1. NAVIGATION BAR (HEADER) ==================== -->
+  <header class="topbar">
+    <div class="container-xl">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <a href="index.html" class="brand">
+            <div class="brand-icon" style="background:#fff;padding:3px;">
+              <img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:100%;height:100%;object-fit:contain;display:block;">
+            </div>
+            <div>
+              <div class="brand-name">Lib<span>Hub</span></div>
+              <div class="brand-sub">THƯ VIỆN SỐ</div>
+            </div>
+          </a>
+
+          <nav class="nav-links" aria-label="Điều hướng trang chủ">
+            <a href="#featured-books">Danh mục sách</a>
+            <a href="#featured-books" id="navFocusSearch">Tra cứu tài liệu</a>
+            <a href="#borrow-process">Quy trình mượn</a>
+            <a href="#footer-info">Giới thiệu</a>
+          </nav>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input type="text" id="headerSearchInput" placeholder="Tìm tên sách, tác giả, mã sách...">
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" title="Xóa tìm kiếm">×</button>
+        </div>
+
+        <div class="header-actions">
+          <div id="publicAuthArea" style="display:flex;align-items:center;gap:8px">
+            <a href="login.html" class="login-link">Đăng nhập</a>
+            <a href="login.html?tab=register" class="register-link">Đăng ký thẻ</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-search">
+        <div class="search-box" style="display:block;max-width:none">
+          <svg class="search-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input type="text" id="mobileSearchInput" placeholder="Tìm tên sách, tác giả, mã sách...">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="hero">
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+
+    <div class="container-xl" style="position:relative;z-index:1">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Hệ thống Quản lý Thư viện Thông minh 24/7</span>
+          </div>
+
+          <h1 class="hero-title">
+            Tri thức mở lối,<br>
+            <span class="hero-gradient-text">kết nối đam mê đọc.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Tra cứu kho sách trực tuyến, kiểm tra số lượng sách còn trên kệ theo thời gian thực, đăng ký thẻ độc giả
+            nhanh chóng và quản lý phiếu mượn dễ dàng trên <strong style="color:var(--slate-900)">LibHub</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#featured-books" class="cta-primary">
+              <span>Khám phá kho sách</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a href="login.html" class="cta-secondary">
+              <span>🔐 Đăng nhập</span>
+            </a>
+          </div>
+
+          <p class="hero-note">
+            Chưa có tài khoản độc giả? <a href="login.html?tab=register">Đăng ký thẻ ngay</a>.
+          </p>
+        </div>
+
+        <!-- Cột phải: Thẻ tổng quan trực tiếp từ dữ liệu thư viện -->
+        <div>
+          <div class="hero-art">
+            <svg class="hero-art-bg-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+
+            <div class="art-header">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="art-avatar">LH</div>
+                <div>
+                  <div style="font-size:11.5px;color:#dbe7ff">Thư viện trực tuyến</div>
+                  <div style="font-weight:700;font-size:14px">Kho sách LibHub • Trực tiếp</div>
+                </div>
+              </div>
+              <span class="art-status">HOẠT ĐỘNG</span>
+            </div>
+
+            <div id="heroHighlights" class="art-items"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KHO SÁCH TRONG THƯ VIỆN ==================== -->
+  <section id="featured-books" class="section container-xl">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Kho tàng tri thức</span>
+        <h2 class="section-title">Kho sách &amp; Tình trạng lưu trữ</h2>
+        <p class="section-sub">Xem nhanh số lượng từng đầu sách, lọc theo thể loại hoặc lập phiếu mượn trực tiếp.</p>
+      </div>
+      <div id="categoryFilters" class="cat-filters"></div>
+    </div>
+
+    <div id="searchStatusBanner" class="search-banner hidden">
+      <span id="searchStatusText"></span>
+      <button type="button" id="resetFilterBtn">Đặt lại bộ lọc</button>
+    </div>
+
+    <div id="booksGrid" class="books-grid"></div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-state-icon">
+        <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+      </div>
+      <h3 style="margin:0 0 6px;color:var(--slate-900)">Không tìm thấy cuốn sách phù hợp</h3>
+      <p style="margin:0 0 16px;font-size:14px;color:var(--slate-500)">Thử từ khóa khác hoặc chọn lại danh mục "Tất cả".
+      </p>
+      <button type="button" id="emptyResetBtn" class="cat-btn active">Xem tất cả sách</button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. QUY TRÌNH MƯỢN SÁCH 3 BƯỚC ==================== -->
+  <section id="borrow-process" class="process-section">
+    <div class="container-xl">
+      <div class="process-head">
+        <span class="eyebrow teal">Đơn giản &amp; Nhanh chóng</span>
+        <h2 class="section-title">Quy trình sử dụng thư viện chỉ với 3 bước</h2>
+        <p class="section-sub">Tra cứu đầu sách yêu thích, đăng ký tài khoản độc giả và mượn sách trực tuyến mọi lúc mọi
+          nơi.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card">
+          <div class="step-num teal">01</div>
+          <h3>Tra cứu &amp; Khám phá sách</h3>
+          <p>Tìm kiếm sách theo tên, tác giả hoặc thể loại ngay trên trang chủ và kiểm tra số lượng còn sẵn trong kho.
+          </p>
+          <div class="step-links">
+            <a href="#featured-books" class="step-link">📖 Xem kho sách</a>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num terra">02</div>
+          <h3>Đăng ký hoặc Đăng nhập</h3>
+          <p>Tạo tài khoản độc giả miễn phí hoặc đăng nhập bằng tài khoản sẵn có để truy cập khu vực bạn đọc &amp; quản
+            trị.</p>
+          <div class="step-links">
+            <a href="login.html" class="step-link">🔐 Đăng nhập</a>
+            <a href="login.html?tab=register" class="step-link">📝 Đăng ký thẻ</a>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num slate">03</div>
+          <h3>Mượn sách &amp; Theo dõi phiếu</h3>
+          <p>Đặt mượn sách trực tiếp, xem lịch sử phiếu mượn trong hồ sơ cá nhân và tra cứu trạng thái nhanh chóng.</p>
+          <div class="step-links">
+            <a href="login.html" class="step-link">📚 Vào khu vực mượn sách</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FOOTER ==================== -->
+  <footer id="footer-info" class="footer">
+    <div class="container-xl">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:#304a7d;color:#fff;display:grid;place-items:center">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <span style="font-weight:800;font-size:20px;color:#fff">Lib<span style="color:#9bb7ed">Hub</span></span>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:#c8d4ef;line-height:1.6">
+            Nền tảng thư viện số LibHub, hỗ trợ bạn đọc tra cứu tài liệu, đăng ký mượn sách và quản trị viên vận hành
+            thư viện hiệu quả.
+          </p>
+        </div>
+
+        <div>
+          <h4>Giờ mở cửa thư viện</h4>
+          <ul>
+            <li style="display:flex;justify-content:space-between"><span>Thứ 2 - Thứ 6:</span><strong
+                style="color:#fff">07:30 – 21:00</strong></li>
+            <li style="display:flex;justify-content:space-between"><span>Thứ 7:</span><strong style="color:#fff">08:00 –
+                17:00</strong></li>
+            <li style="display:flex;justify-content:space-between"><span>Chủ nhật:</span><span style="color:#9bb7ed">Tra
+                cứu Online 24/7</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Liên kết nhanh</h4>
+          <ul>
+            <li><a href="#featured-books">Danh mục sách</a></li>
+            <li><a href="login.html">Đăng nhập hệ thống</a></li>
+            <li><a href="login.html?tab=register">Đăng ký thẻ độc giả</a></li>
+            <li><a href="#borrow-process">Hướng dẫn mượn sách</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Thông tin hệ thống</h4>
+          <ul>
+            <li>📍 Thư viện Trung tâm LibHub</li>
+            <li>📞 Hotline kỹ thuật: (028) 3824 9999</li>
+            <li>✉️ Email: hotro@libhub.edu.vn</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LibHub Library Management System.</span>
+        <span>Đồng bộ dữ liệu thời gian thực với khu vực độc giả.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: CHI TIẾT SÁCH & LẬP PHIẾU MƯỢN NHANH ==================== -->
+  <div id="bookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Thông tin chi tiết tài liệu</span>
+        <button type="button" id="closeBookModalBtn" class="modal-close" aria-label="Đóng">×</button>
+      </div>
+      <div id="bookModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="toast hidden" role="status">
+    <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+services:
+  libhub-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: libhub-app
+    ports:
+      - "5233:8080"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
