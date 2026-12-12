@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LibHubApi.Tests/LibHubApi.Tests.csproj" />
+  <Project Path="LibHubApi/LibHubApi.csproj" />
+</Solution>
