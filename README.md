@@ -1,6 +1,6 @@
 # ĐT01 - LibHub: Hệ thống Quản lý Thư viện Trường
 
-![LibHub CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
+[![LibHub CI](https://github.com/tranphucuongnt-ux/DHCNTT24A-IT-Nhom03/actions/workflows/ci.yml/badge.svg)](https://github.com/tranphucuongnt-ux/DHCNTT24A-IT-Nhom03/actions/workflows/ci.yml)
 
 Hệ thống quản lý thư viện trường **LibHub** xây dựng theo kiến trúc **Client–Server** sử dụng **ASP.NET Core Web API (.NET 10)**, **Entity Framework Core (SQLite)** và **Vanilla JavaScript**, đáp ứng đầy đủ các quy tắc nghiệp vụ của đề tài **ĐT01** (Học phần **IN4211 – Phát triển phần mềm hướng đối tượng**).
 
