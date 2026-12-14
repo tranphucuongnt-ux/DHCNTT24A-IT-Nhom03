@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Đăng nhập LibHub</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,#172b55,#4267a8);
+            font-family: Arial,sans-serif
+        }
+
+        .login {
+            width: min(460px,94vw);
+            background: #fff;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px #0003
+        }
+
+            .login h1 {
+                text-align: center;
+                color: #172b55;
+                margin: 0 0 8px
+            }
+
+            .login p.subtitle {
+                text-align: center;
+                color: #667085;
+                margin: 0 0 20px
+            }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #eef2f7;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 18px
+        }
+
+        .auth-tab {
+            width: 100%;
+            margin: 0;
+            padding: 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #475467;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background .15s,color .15s
+        }
+
+            .auth-tab.active {
+                background: #172b55;
+                color: #fff
+            }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 12px 0 6px;
+            font-size: 14px;
+            color: #1d2939
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ccd3df;
+            border-radius: 8px;
+            font-size: 15px
+        }
+
+        button.submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            border: 0;
+            border-radius: 8px;
+            background: #172b55;
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer
+        }
+
+            button.submit-btn:hover {
+                background: #213b73
+            }
+
+        .error {
+            color: #c62828;
+            text-align: center;
+            margin-top: 12px;
+            min-height: 20px;
+            font-size: 14px
+        }
+
+        .field-error {
+            color: #c62828;
+            font-size: 12.5px;
+            margin-top: 4px;
+            min-height: 16px;
+            line-height: 1.35
+        }
+
+            .field-error:empty {
+                display: none
+            }
+
+        input.input-error {
+            border-color: #c62828;
+            background: #fffafa
+        }
+
+            input.input-error:focus {
+                outline: 2px solid rgba(198,40,40,.2);
+                border-color: #c62828
+            }
+
+        .success {
+            color: #1b5e20;
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 14px
+        }
+
+        .switch-link {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: #475467
+        }
+
+            .switch-link button {
+                width: auto;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: none;
+                color: #172b55;
+                font-weight: 700;
+                font-size: 14px;
+                cursor: pointer;
+                text-decoration: underline
+            }
+
+        .hidden {
+            display: none
+        }
+
+        .qr-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15,23,42,.62);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+
+            .qr-modal-backdrop.hidden {
+                display: none
+            }
+
+        .qr-modal-card {
+            width: min(400px,94vw);
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 22px 55px #0004;
+            text-align: center;
+            position: relative
+        }
+
+        .qr-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 0;
+            background: #eef2f7;
+            color: #475467;
+            font-size: 18px;
+            cursor: pointer;
+            display: grid;
+            place-items: center
+        }
+
+            .qr-modal-close:hover {
+                background: #dce4f0;
+                color: #172b55
+            }
+
+        .qr-modal-title {
+            margin: 0 0 8px;
+            font-size: 18px;
+            color: #172b55;
+            padding: 0 24px
+        }
+
+        .qr-modal-desc {
+            margin: 0 0 16px;
+            font-size: 13.5px;
+            color: #667085;
+            line-height: 1.5
+        }
+
+        .qr-image-wrap {
+            display: inline-flex;
+            padding: 12px;
+            border: 1px solid #ccd3df;
+            border-radius: 12px;
+            background: #f8fafc;
+            margin-bottom: 16px
+        }
+
+            .qr-image-wrap img {
+                width: 230px;
+                height: auto;
+                max-height: 280px;
+                object-fit: contain;
+                display: block;
+                border-radius: 6px
+            }
+
+        .qr-cancel-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px;
+            border: 1px solid #ccd3df;
+            border-radius: 8px;
+            background: #fff;
+            color: #475467;
+            font-weight: 700;
+            font-size: 14.5px;
+            cursor: pointer
+        }
+
+            .qr-cancel-btn:hover {
+                background: #f8fafc;
+                color: #172b55
+            }
+
+        .forgot-link-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px
+        }
+
+        .forgot-link {
+            width: auto;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #172b55;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+            .forgot-link:hover {
+                color: #213b73
+            }
+
+        .modal-form {
+            text-align: left
+        }
+
+        .otp-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch
+        }
+
+            .otp-row input {
+                flex: 1
+            }
+
+        .otp-send-btn {
+            white-space: nowrap;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #172b55;
+            color: #fff;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer
+        }
+
+            .otp-send-btn:hover {
+                background: #213b73
+            }
+
+            .otp-send-btn:disabled {
+                opacity: .65;
+                cursor: not-allowed
+            }
+
+        .modal-info {
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            font-size: 13px;
+            line-height: 1.45;
+            text-align: left
+        }
+
+        @media (max-width:480px) {
+            .login {
+                padding: 24px 18px
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login">
+        <h1 style="display:flex;align-items:center;justify-content:center;gap:10px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:36px;height:36px;object-fit:contain;border-radius:8px;"> LibHub</h1>
+        <p id="authSubtitle" class="subtitle">Đăng nhập hệ thống thư viện</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Chế độ xác thực">
+            <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Đăng nhập</button>
+            <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false">Đăng ký</button>
+        </div>
+
+        <div id="loginSuccess" class="success hidden" role="status"></div>
+
+        <form id="loginForm">
+            <label for="username">Tên đăng nhập</label>
+            <input id="username" autocomplete="username" required>
+
+            <label for="password">Mật khẩu</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <div class="forgot-link-wrap">
+                <button type="button" id="forgotPasswordBtn" class="forgot-link">Quên mật khẩu?</button>
+            </div>
+
+            <button type="submit" class="submit-btn">Đăng nhập</button>
+            <div id="loginError" class="error"></div>
+            <div class="switch-link">
+                Chưa có tài khoản độc giả? <button type="button" data-switch-tab="register">Đăng ký ngay</button>
+            </div>
+        </form>
+
+        <form id="registerForm" class="hidden" novalidate>
+            <label for="regName">Họ và tên *</label>
+            <input id="regName" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+            <div id="regNameError" class="field-error"></div>
+
+            <div class="form-row">
+                <div>
+                    <label for="regPhone">Số điện thoại *</label>
+                    <input id="regPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" required>
+                    <div id="regPhoneError" class="field-error"></div>
+                </div>
+                <div>
+                    <label for="regDob">Ngày sinh</label>
+                    <input id="regDob" type="date" min="1900-01-01">
+                    <div id="regDobError" class="field-error"></div>
+                </div>
+            </div>
+
+            <label for="regEmail">Email *</label>
+            <input id="regEmail" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+            <div id="regEmailError" class="field-error"></div>
+
+            <label for="regUsername">Tên đăng nhập *</label>
+            <input id="regUsername" minlength="3" autocomplete="username" placeholder="Ít nhất 3 ký tự, viết liền không dấu" required>
+            <div id="regUsernameError" class="field-error"></div>
+
+            <div class="form-row">
+                <div>
+                    <label for="regPassword">Mật khẩu *</label>
+                    <input id="regPassword" type="password" minlength="5" autocomplete="new-password" placeholder="Ít nhất 5 ký tự, gồm 1 ký tự đặc biệt" required>
+                    <div id="regPasswordError" class="field-error"></div>
+                </div>
+                <div>
+                    <label for="regConfirmPassword">Xác nhận mật khẩu *</label>
+                    <input id="regConfirmPassword" type="password" minlength="5" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required>
+                    <div id="regConfirmPasswordError" class="field-error"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Đăng ký tài khoản (Lệ phí 10.000 VNĐ)</button>
+            <div id="registerError" class="error"></div>
+            <div class="switch-link">
+                Đã có tài khoản? <button type="button" data-switch-tab="login">Quay lại đăng nhập</button>
+            </div>
+        </form>
+
+        <div class="switch-link" style="margin-top:18px;padding-top:14px;border-top:1px solid #eef2f7">
+            <a href="index.html" style="color:#475467;font-weight:600;text-decoration:none">← Quay lại trang chủ LibHub</a>
+        </div>
+    </main>
+
+    <div id="qrPaymentModal" class="qr-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="qr-modal-card">
+            <button type="button" id="closeQrModalBtn" class="qr-modal-close" aria-label="Đóng">×</button>
+            <h2 id="qrModalTitle" class="qr-modal-title">Thanh toán lệ phí đăng ký tài khoản</h2>
+            <p class="qr-modal-desc">Lệ phí mở thẻ độc giả: <strong style="color:#172b55">10.000 VNĐ</strong>. Vui lòng quét mã QR bên dưới rồi bấm xác nhận.</p>
+            <div class="qr-image-wrap">
+                <img id="registerQrImage" src="img/qr-register.png" alt="Mã QR thanh toán lệ phí đăng ký LIBHUB THU VIEN">
+            </div>
+            <button type="button" id="confirmQrPaymentBtn" class="submit-btn" style="margin-top:0">Chuyển khoản thành công</button>
+            <button type="button" id="cancelQrModalBtn" class="qr-cancel-btn">Huỷ</button>
+        </div>
+    </div>
+
+    <div id="forgotPasswordModal" class="qr-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+        <div class="qr-modal-card">
+            <button type="button" id="closeForgotModalBtn" class="qr-modal-close" aria-label="Đóng">×</button>
+
+            <div id="forgotStep1">
+                <h2 id="forgotModalTitle" class="qr-modal-title">Quên mật khẩu</h2>
+                <p class="qr-modal-desc">Nhập địa chỉ Gmail đã đăng ký để nhận mã OTP khôi phục mật khẩu.</p>
+                <form id="forgotOtpForm" class="modal-form" novalidate>
+                    <label for="forgotEmail">Gmail / Email</label>
+                    <input id="forgotEmail" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+                    <button type="submit" id="sendOtpBtn" class="submit-btn">Gửi mã OTP</button>
+                    <div id="forgotStep1Error" class="error"></div>
+                    <button type="button" id="cancelForgotStep1Btn" class="qr-cancel-btn">Quay lại đăng nhập</button>
+                </form>
+            </div>
+
+            <div id="forgotStep2" class="hidden">
+                <h2 class="qr-modal-title">Đặt lại mật khẩu mới</h2>
+                <p class="qr-modal-desc">Mã OTP đã được gửi về Gmail của bạn. Vui lòng nhập mật khẩu mới và xác nhận.</p>
+                <form id="resetPasswordForm" class="modal-form" novalidate>
+                    <div id="forgotStep2Info" class="modal-info hidden"></div>
+
+                    <label for="forgotOtp">Mã OTP</label>
+                    <div class="otp-row">
+                        <input id="forgotOtp" inputmode="numeric" maxlength="6" placeholder="Nhập mã OTP">
+                        <button type="button" id="resendOtpBtn" class="otp-send-btn" disabled>Gửi lại (60s)</button>
+                    </div>
+
+                    <label for="forgotNewPassword">Mật khẩu mới</label>
+                    <input id="forgotNewPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required>
+
+                    <label for="forgotConfirmPassword">Xác nhận mật khẩu mới</label>
+                    <input id="forgotConfirmPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới" required>
+
+                    <button type="submit" id="resetPasswordBtn" class="submit-btn">Xác nhận đổi mật khẩu</button>
+                    <div id="forgotStep2Error" class="error"></div>
+                    <button type="button" id="backToOtpBtn" class="qr-cancel-btn">Quay lại</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=4"></script>
+    <script src="js/qr-modal.js?v=1"></script>
+    <script src="js/auth.js?v=8"></script>
+</body>
+</html>

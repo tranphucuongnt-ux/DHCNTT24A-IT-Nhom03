@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LibHub - Tài khoản độc giả</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-logout {
+            margin-left: 12px;
+            padding: 7px 12px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body data-role="admin">
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img
+                        src="img/logo-libhub.png?v=2" alt="LibHub"
+                        style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;">
+                    LibHub</h2>
+                <p>Library Management</p>
+            </div>
+            <nav><a href="admin.html">🏠 Trang chủ</a><a href="books.html">📖 Quản lý sách</a><a href="readers.html">👥
+                    Quản lý độc giả</a><a href="accounts.html" class="active">🔐 Tài khoản độc giả</a><a
+                    href="loans.html">📤 Quản lý mượn sách</a><a href="returns.html">📥 Quản lý trả sách</a><a
+                    href="revenues.html">💰 Doanh thu</a></nav>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Tài khoản độc giả</h2>
+                </div>
+                <div class="user">👤 Quản trị viên</div>
+            </header>
+            <section class="content-box">
+                <h2>Danh sách tài khoản độc giả</h2>
+                <input type="text" id="searchAccount" placeholder="Tìm mã độc giả, họ tên hoặc tên đăng nhập..."
+                    oninput="renderAccounts()">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã độc giả</th>
+                                <th>Họ tên</th>
+                                <th>Tên đăng nhập</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/data.js?v=4"></script>
+    <script src="js/auth.js?v=8"></script>
+</body>
+
+</html>
