@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b55">
+    <title>LibHub - Quản lý độc giả</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;"> LibHub</h2>
+            <p>Library Management</p>
+        </div>
+
+        <nav>
+            <a href="admin.html">🏠 Trang chủ</a>
+            <a href="books.html">📖 Quản lý sách</a>
+            <a href="readers.html" class="active">👥 Quản lý độc giả</a>
+            <a href="accounts.html">🔐 Tài khoản độc giả</a>
+            <a href="loans.html">📤 Quản lý mượn sách</a>
+            <a href="returns.html">📥 Quản lý trả sách</a>
+            <a href="revenues.html">💰 Doanh thu</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Quản lý độc giả</h2>
+            </div>
+            <div class="user">👤 Quản trị viên</div>
+        </header>
+
+        <section class="content-box">
+
+            <h2>Thông tin độc giả</h2>
+
+            <form id="readerForm">
+
+                <input type="hidden" id="oldReaderId">
+
+                <div class="form-row">
+                    <div>
+                        <label>Mã độc giả</label>
+                        <input type="text" id="readerId" placeholder="Ví dụ: DG001" required>
+                        <div id="readerIdError" class="field-error"></div>
+                    </div>
+
+                    <div>
+                        <label>Họ và tên</label>
+                        <input type="text" id="readerName" required>
+                        <div id="readerNameError" class="field-error"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label>Ngày sinh</label>
+                        <input type="date" id="readerDob" min="1501-01-01" required>
+                        <div id="readerDobError" class="field-error"></div>
+                    </div>
+
+                    <div>
+                        <label>Số điện thoại</label>
+                        <input type="tel" id="readerPhone" maxlength="10" inputmode="numeric" required>
+                        <div id="readerPhoneError" class="field-error"></div>
+                    </div>
+                </div>
+
+                <label>Email</label>
+                <input type="email" id="readerEmail" placeholder="Ví dụ: nguyenvana@gmail.com" required>
+                <div id="readerEmailError" class="field-error"></div>
+
+                <div id="readerFormError" class="field-error" style="margin-top:8px;font-size:13.5px;"></div>
+                <br>
+                <button class="btn" type="submit">Lưu độc giả</button>
+                <button class="btn" type="button" onclick="resetReaderForm()">Làm mới</button>
+
+            </form>
+        </section>
+
+        <section class="content-box space-top">
+
+            <h2>Danh sách độc giả</h2>
+
+            <input type="text" id="searchReader"
+                placeholder="Tìm mã độc giả, họ tên hoặc số điện thoại..."
+                oninput="renderReaders()">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã độc giả</th>
+                            <th>Họ và tên</th>
+                            <th>Ngày sinh</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="readerTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/data.js?v=4"></script>
+<script src="js/auth.js"></script>
+<script src="js/readers.js?v=3"></script>
+
+</body>
+</html>
