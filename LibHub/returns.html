@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b55">
+    <title>LibHub - Quản lý trả sách</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;"> LibHub</h2>
+            <p>Library Management</p>
+        </div>
+
+        <nav>
+            <a href="admin.html">🏠 Trang chủ</a>
+            <a href="books.html">📖 Quản lý sách</a>
+            <a href="readers.html">👥 Quản lý độc giả</a>
+            <a href="accounts.html">🔐 Tài khoản độc giả</a>
+            <a href="loans.html">📤 Quản lý mượn sách</a>
+            <a href="returns.html" class="active">📥 Quản lý trả sách</a>
+            <a href="revenues.html">💰 Doanh thu</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Quản lý trả sách</h2>
+            </div>
+            <div class="user">👤 Quản trị viên</div>
+        </header>
+
+        <section class="content-box">
+
+            <h2>Danh sách sách đang mượn</h2>
+
+            <input type="text" id="searchReturn"
+                placeholder="Tìm mã phiếu, độc giả hoặc tên sách..."
+                oninput="renderReturns()">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Độc giả</th>
+                            <th>Tên sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hẹn trả</th>
+                            <th>Tình trạng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="returnTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="content-box space-top">
+
+            <h2>Lịch sử trả sách</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Độc giả</th>
+                            <th>Tên sách</th>
+                            <th>Ngày trả</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="returnedTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/data.js?v=4"></script>
+<script src="js/auth.js"></script>
+<script src="js/returns.js?v=3"></script>
+
+</body>
+</html>
