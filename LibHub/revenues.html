@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b55">
+    <title>LibHub - Quản lý Doanh thu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .rev-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+        .rev-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+        .rev-badge.register{background:#e8f5e9;color:#1b5e20}
+        .rev-badge.fine{background:#fef3c7;color:#92400e}
+        .rev-badge.renew{background:#e0e7ff;color:#141ED2}
+        .rev-badge.other{background:#e9eef8;color:#172b55}
+        @media(max-width:650px){.rev-summary{grid-template-columns:1fr}}
+    </style>
+</head>
+<body data-role="admin">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;"> LibHub</h2>
+            <p>Library Management</p>
+        </div>
+
+        <nav>
+            <a href="admin.html">🏠 Trang chủ</a>
+            <a href="books.html">📖 Quản lý sách</a>
+            <a href="readers.html">👥 Quản lý độc giả</a>
+            <a href="accounts.html">🔐 Tài khoản độc giả</a>
+            <a href="loans.html">📤 Quản lý mượn sách</a>
+            <a href="returns.html">📥 Quản lý trả sách</a>
+            <a href="revenues.html" class="active">💰 Doanh thu</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Phiên bản 1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Quản lý Doanh thu</h2>
+                <p>Theo dõi các khoản thu phí đăng ký tài khoản, phí phạt quá hạn và phí gia hạn sách</p>
+            </div>
+            <div class="user">👤 Quản trị viên</div>
+        </header>
+
+        <section class="rev-summary">
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Tổng doanh thu</h3>
+                <h2 id="totalRevenueAmount">0 VNĐ</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🧾</div>
+                <h3>Tổng số lượt giao dịch</h3>
+                <h2 id="totalRevenueCount">0</h2>
+            </div>
+        </section>
+
+        <section class="content-box">
+            <h2>Chi tiết giao dịch doanh thu</h2>
+
+            <div class="form-row" style="margin-bottom:16px">
+                <div>
+                    <input type="text" id="searchRevenue" placeholder="Tìm theo tên đăng nhập, họ tên, mã độc giả..." oninput="renderRevenues()">
+                </div>
+                <div>
+                    <select id="filterRevenueType" onchange="renderRevenues()">
+                        <option value="">-- Tất cả loại khoản thu --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tài khoản</th>
+                            <th>Loại khoản thu</th>
+                            <th>Mô tả chi tiết</th>
+                            <th>Số tiền</th>
+                            <th>Thời gian</th>
+                        </tr>
+                    </thead>
+                    <tbody id="revenueTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/data.js?v=3"></script>
+<script src="js/auth.js?v=4"></script>
+<script src="js/revenues.js?v=4"></script>
+
+</body>
+</html>

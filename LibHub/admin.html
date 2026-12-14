@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b55">
+    <title>LibHub - Quản lý thư viện</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-role="admin">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2 style="display:flex;align-items:center;justify-content:center;gap:8px;"><img src="img/logo-libhub.png?v=2" alt="LibHub" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;padding:2px;"> LibHub</h2>
+            <p>Library Management</p>
+        </div>
+
+        <nav>
+            <a href="admin.html" class="active">🏠 Trang chủ</a>
+            <a href="books.html">📖 Quản lý sách</a>
+            <a href="readers.html">👥 Quản lý độc giả</a>
+            <a href="accounts.html">🔐 Tài khoản độc giả</a>
+            <a href="loans.html">📤 Quản lý mượn sách</a>
+            <a href="returns.html">📥 Quản lý trả sách</a>
+            <a href="revenues.html">💰 Doanh thu</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Phiên bản 1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Trang chủ</h2>
+                <p>Chào mừng đến với hệ thống LibHub</p>
+            </div>
+
+            <div class="user">👤 Quản trị viên</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Xin chào, Admin! 👋</h1>
+            <p>Chúc bạn có một ngày làm việc hiệu quả.</p>
+        </section>
+
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Tổng số lượng sách</h3>
+                <h2 id="totalBooks">0</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Độc giả</h3>
+                <h2 id="totalReaders">0</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📤</div>
+                <h3>Đang mượn</h3>
+                <h2 id="totalLoans">0</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📥</div>
+                <h3>Đã trả</h3>
+                <h2 id="totalReturns">0</h2>
+            </div>
+
+        </section>
+
+        <section class="content-box">
+            <h2>Giới thiệu hệ thống</h2>
+            <p>
+                LibHub là hệ thống hỗ trợ quản lý thư viện,
+                giúp quản lý thông tin sách, độc giả,
+                hoạt động mượn và trả sách.
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js?v=3"></script>
+
+</body>
+</html>
